@@ -4,7 +4,7 @@
 
 ## 当前打包版本 1.1.12 · 2026-12-02
 
-四个安装包已在本地 `artifacts/` 生成并校验。本次提交更新发布说明，尚未上传 1.1.12 的公开 GitHub Release 附件；已公开下载见下方历史发布。
+四个安装包及 SHA-256 校验清单已公开发布：[下载 PcsHmi 1.1.12](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261202-01)。该版本已设为最新 Release。
 
 | 产品 | 版本 | 平台与运行要求 |
 |---|---|---|
