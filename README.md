@@ -1,57 +1,49 @@
 # PcsHmi 发布下载
 
-本仓库维护 PCS 调试、维护、部署软件及 08B 边端服务的版本说明；工程源码位于 [PcsHmi](https://github.com/yycchar/PcsHmi)。
+## 当前打包版本 1.1.19 · 2026-12-17
 
-## 当前打包版本 1.1.12 · 2026-12-02
+本版已完成打包，尚未上传 GitHub Release。已公开的安装包见[历史公开发布](#历史公开发布)。
 
-四个安装包及 SHA-256 校验清单已公开发布：[下载 PcsHmi 1.1.12](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261202-01)。该版本已设为最新 Release。
+| 产品 | 安装包 | 大小 |
+|---|---|---:|
+| 调试上位机 | PcsHmi.App-1.1.19-win-x64-Release.zip | 52.34 MiB |
+| 运维上位机 | PcsHmi.FieldApp-1.1.19-win-x64-Release.zip | 51.92 MiB |
+| 部署上位机 | PcsHmi.DeployApp-1.1.19-win-x64-Release.zip | 68.97 MiB |
+| 维护上位机 | PcsHmi.StationApp-1.1.19-win-x64-Release.zip | 51.73 MiB |
+| 08B 边端服务 | PcsHmi.EdgeService-1.1.19-linux-arm64-Release.tar.gz | 32.32 MiB |
 
-| 产品 | 版本 | 平台与运行要求 |
-|---|---|---|
-| 调试上位机 PcsHmi.App | 1.1.12 | Windows x64，需安装 .NET 10 x64 Runtime |
-| 维护上位机 PcsHmi.StationApp | 1.1.12 | Windows x64，已包含 .NET 运行时 |
-| 部署上位机 PcsHmi.DeployApp | 1.1.12 | Windows x64，已包含 .NET 运行时 |
-| 边端服务 PcsHmi.EdgeService | 1.1.12 | Linux ARM64 / 08B，包含 .NET 运行时，需兼容的系统库及系统 SQLite |
+五个安装包均自带 .NET 10.0.12 运行时。四款上位机适用于 Windows x64，请完整解压 ZIP 到新目录并运行对应 EXE。边端服务适用于 Linux ARM64 的 08B，由部署上位机安装，目标板需具备兼容的系统库和系统 SQLite。
 
-### 本次更新
+### 点表与示波器
 
-- 调试上位机启动时可核对和调整 TCP/RTU 参数；增加独立 630kWPCS 配置，其参数连接仅支持 RTU。
-- 示波器可从本机固件源文件同步波形组；频谱显示补充相位信息并完善幅值/相位交互。
-- 阶梯下发支持按机型保存可选数值点位，执行前确认方案；页面相关点位优先轮询，并继续采集记录和事件需要的点位。
-- 四产品版本统一为 1.1.12，检查受影响的共享模块。
+- 3.5 MW 点表 V7.0.02 修正了地址 915–918、987、988 的采样微调和零偏校正名称。模块 1 和模块 2 的累计充放电时间（1118、1120、1218、1220）改为 U32，每项占两个寄存器，分辨率仍为 0.01 h。
+- 调试包与边端包使用相同的 3.5 MW 点表。运维包按机型开放范围生成加密配置，包含上述四个累计时间点。维护上位机选择调试包中的 `config/profiles/PCS_3.5MW` 作为共享配置目录。
+- 升级 08B 时，默认选项会保留板卡原点表。如需同步新版点表，请先备份现场配置并核对设备、通信和记录策略，再选择使用包内点表或指定目录下的四份 CSV。
+- 调试上位机同步了 3.5 MW 固件波形字典。新安装时，0 组的“电网电压”窗口使用 CH16–18（VeA、VeB、VeC）。已有布局优先，升级后请核对保存的通道选择。
 
-调试包包含 3.5MW、2.5MW 和 630kW 独立配置。3.5MW 默认 PCS01 为 `192.168.111.200:502`、PCS02 为 `192.168.111.201:502`，Unit ID 均为 1；边端包使用同一份通用 3.5MW 点表。2.5MW 和 630kW 的参数连接默认 COM2、38400、None、8 数据位、1 停止位、RTU 从站 6；示波器为独立 TCP `192.168.111.200:8000`。使用前核对实际设备及连接参数。
+### 连接与使用
 
-波形字典保留固件相对源文件名，本机固件工程根目录在“编辑配置”中填写。现场串口、设备启停配置和本机固件路径未覆盖到通用发布默认值中。维护上位机参数页面选择调试包的 `config/profiles/PCS_3.5MW`，不使用 2.5MW 或 630kW 点表。
+调试和运维上位机均支持 3.5 MW、2.5 MW 和 630 kW。3.5 MW 默认连接 PCS01（`192.168.111.200:502`）和 PCS02（`192.168.111.201:502`），Unit ID 均为 1。2.5 MW 和 630 kW 参数连接默认使用 COM2、38400、无校验、8 数据位、1 停止位、RTU 从站 6。连接前请核对机型及设备参数。
 
-Windows ZIP 请完整解压后运行对应 EXE。边端 TAR 供部署上位机选择后安装；本次打包没有部署或重启任何现场 08B。
+运维上位机支持按配置下发参数、导出记录与录波。3.5 MW 可通过已授权的 08B 查看场站实时快照。安装包不含现场账号和厂家私钥。部署上位机包含精简的 UniFlash 工具。
 
-### 验证
+### 验证与校验
 
-从[源码提交 2f67964](https://github.com/yycchar/PcsHmi/commit/2f67964fde8e37523a941a8562aadfbee318b734)的独立快照构建。六个 .NET 测试项目共 714 项通过，部署上位机构建通过。检查实际 ZIP/TAR 的版本、架构、运行时、配置 JSON、Linux 脚本换行及 SHA-256，确认未包含 PDB、运行数据、配置历史和临时文件。本次未开展现场 PCS/08B 验收；新增界面仍需正常、最小和高 DPI 窗口验收。
+从[源码提交 f0cc810](https://github.com/yycchar/PcsHmi/commit/f0cc810ea2b8f828bed29b390d18410ccc5e6146)构建。8 个测试项目共 951 项通过。已核对五个压缩包的版本、架构、依赖、点表、配置及 SHA-256，确认无 PDB 和现场运行数据。未连接 PCS 或 08B 进行实机验证。
 
-### 安装包及大小
-
-| 文件 | 大小 |
-|---|---|
-| PcsHmi.App-1.1.12-win-x64-Release.zip | 14.11 MiB |
-| PcsHmi.DeployApp-1.1.12-win-x64-Release.zip | 48.55 MiB |
-| PcsHmi.StationApp-1.1.12-win-x64-Release.zip | 49.96 MiB |
-| PcsHmi.EdgeService-1.1.12-linux-arm64-Release.tar.gz | 32.19 MiB |
-
-### SHA-256
+下载后请将安装包的 SHA-256 与下表或 `SHA256SUMS.txt` 逐项核对。GitHub 自动生成的 Source code 压缩包仅含发布仓库文件。
 
 ```text
-873600822769a342ea8ce79cb882acd9e8e0f9e8634ab531da0c535ff8db4923  PcsHmi.App-1.1.12-win-x64-Release.zip
-5a0863cdb32853dfb2be9a589a95242dd43295254a65cb6adcdb8133fbdda90c  PcsHmi.DeployApp-1.1.12-win-x64-Release.zip
-960278059ef943c0f71a9d60ababf92bb990b6078d17d8b0309d90285012bb4f  PcsHmi.StationApp-1.1.12-win-x64-Release.zip
-aaf3010d94d6c184ab808dc99a19e78bf3fa34c01be5a22e93aa1558737d92f2  PcsHmi.EdgeService-1.1.12-linux-arm64-Release.tar.gz
+f140928e1900c931103ee159e81b6f06b6ca2b0d476fb6b931fb9e5010d2780d  PcsHmi.App-1.1.19-win-x64-Release.zip
+2b11a32ede470370f2b2b5a349e8f93cf87dd8440deaf4d8c23234e3c985c786  PcsHmi.FieldApp-1.1.19-win-x64-Release.zip
+ddbce239d1091dbd12c2e6329a48b2d14768d6bb9426518197fc38970d6c6b24  PcsHmi.DeployApp-1.1.19-win-x64-Release.zip
+de53e33bdcdfd887cde17fc0cd5dfe27e0166776c1d77dccc8149b1b9d08c44e  PcsHmi.StationApp-1.1.19-win-x64-Release.zip
+8b20f37e945095d25ba2e4eb531c3cf1f03d05cf3e12fbda55385adfe25479ec  PcsHmi.EdgeService-1.1.19-linux-arm64-Release.tar.gz
 ```
-
-GitHub 自动生成的 Source code ZIP/TAR 只含本发布仓库的说明，不是软件安装包。
 
 ## 历史公开发布
 
+- [1.1.12 四程序发布 · 2026-12-02](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261202-01)
 - [1.1.10 四程序发布 · 2026-11-16](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261116-01)
 - [1.1.7 四程序发布](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261105-01)
 - [2026-10-30 四程序发布](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261030-01)
