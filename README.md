@@ -1,8 +1,8 @@
 # PcsHmi 发布下载
 
-## 当前打包版本 1.1.19 · 2026-12-17
+## 当前发布版本 1.1.19 · 2026-12-17
 
-本版已完成打包，尚未上传 GitHub Release。已公开的安装包见[历史公开发布](#历史公开发布)。
+[下载 PcsHmi 1.1.19](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261217-01) · [最新版本](https://github.com/yycchar/PcsHmiRelease/releases/latest) · [历史公开发布](#历史公开发布)
 
 | 产品 | 安装包 | 大小 |
 |---|---|---:|
