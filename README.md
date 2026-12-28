@@ -2,7 +2,7 @@
 
 ## 当前发布版本 1.1.22 · 2026-12-28
 
-[最新版本](https://github.com/yycchar/PcsHmiRelease/releases/latest) · [历史公开发布](#历史公开发布)
+[下载 PcsHmi 1.1.22](https://github.com/yycchar/PcsHmiRelease/releases/tag/release-20261228-01) · [最新版本](https://github.com/yycchar/PcsHmiRelease/releases/latest) · [历史公开发布](#历史公开发布)
 
 | 产品 | 安装包 | 大小 |
 |---|---|---:|
